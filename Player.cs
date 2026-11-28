@@ -11,7 +11,7 @@ public class Player
     public int Gold { get; private set; }
     public Item Weapon { get; private set; }    // оружие в руках; null — оружия нет
     public Inventory Bag { get; }               // сумка с предметами
-
+    public int Kills {get; private set; }
     public Player(int x, int y)
     {
         X = x;
@@ -19,7 +19,10 @@ public class Player
         Health = MaxHealth;
         Bag = new Inventory();
     }
-
+public void AddKill()
+{
+    Kills++;
+}
     // Игрок жив, пока у него осталось здоровье.
     public bool IsAlive => Health > 0;
 
